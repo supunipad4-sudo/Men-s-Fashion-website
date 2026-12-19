@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Fashion — Fashion &amp; Fitness Essentials</title>
+  <meta
+    name="description"
+    content="Yash Fashion — Men’s Fashion, Watches, Sunglasses, Gym Wear &amp; Accessories. Trendy styles, premium quality, fast delivery. Your online shopping destination for fashion &amp; fitness essentials."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    <div class="container announcement-inner">
+      <div class="announcement-copy">
+        <span class="dot-gold" aria-hidden="true"></span>
+        <span>Trendy styles</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <span>Premium quality</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <span>Fast delivery</span>
+        <span class="announcement-extra">
+          <span class="sep" aria-hidden="true">•</span>
+          <span>Use code <strong>YASH10</strong> for 10% off your first order</span>
+        </span>
+      </div>
+      <div class="currency-switch" role="group" aria-label="Select currency">
+        <button type="button" class="currency-btn is-active" data-currency="LKR">LKR</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="currency-btn" data-currency="USD">USD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button
+        type="button"
+        class="icon-btn mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h12" />
+        </svg>
+      </button>
+
+      <a href="#top" class="brand-logo" aria-label="Yash Fashion Home">
+        <span class="brand-mark" aria-hidden="true">YF</span>
+        <span class="brand-wordmark">YASH <span>FASHION</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#categories">Collections</a>
+        <a href="#shop">Shop All</a>
+        <a href="#spotlight">Gym &amp; Street</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="Search products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn badge-btn" id="wishlistBtn" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="M12 20.5s-7.5-4.7-9.4-9.1C1.1 7.9 3.4 4.5 7 4.5c2 0 3.6 1 5 2.7 1.4-1.7 3-2.7 5-2.7 3.6 0 5.9 3.4 4.4 6.9-1.9 4.4-9.4 9.1-9.4 9.1Z" />
+          </svg>
+          <span class="count-badge" id="wishlistCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn badge-btn cart-trigger" id="cartBtn" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="M5 8h14l-1.1 12.2a1.5 1.5 0 0 1-1.5 1.3H7.6a1.5 1.5 0 0 1-1.5-1.3L5 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="count-badge is-gold" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <div class="container search-drawer-inner">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search watches, sunglasses, linen shirts, gym wear..."
+          aria-label="Search catalog"
+          autocomplete="off"
+        />
+        <button type="button" class="btn-ghost-sm" id="searchCloseBtn">Close</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay" hidden>
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-head">
+        <span class="brand-wordmark">YASH <span>FASHION</span></span>
+        <button type="button" class="icon-btn" id="mobileNavClose" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Mobile navigation">
+        <a href="#categories">Collections</a>
+        <a href="#shop">Shop All</a>
+        <a href="#spotlight">Gym &amp; Street</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="mobile-nav-foot">
+        <p>Men’s Fashion • Watches • Sunglasses • Gym Wear • Accessories</p>
+        <button type="button" class="btn btn-primary btn-block" id="mobileOpenCartBtn">View Shopping Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-media">
+        <img
+          src="assets/hero-banner.jpg"
+          alt="Yash Fashion editorial menswear model wearing dark jacket, watch, and sunglasses"
+          class="hero-img"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>New Season Drop — 2026</span>
+        </div>
+
+        <h1 class="hero-title">
+          Built for Style.<br />
+          Ready to Move.
+        </h1>
+
+        <p class="hero-subtitle">
+          Your online shopping destination for fashion &amp; fitness essentials.
+          Discover curated Men’s Fashion, precision Watches, polarized Sunglasses,
+          performance Gym Wear, and everyday Accessories.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-primary">
+            <span>Shop Collection</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <button type="button" class="btn btn-outline-light" data-jump-category="gym-wear">
+            Explore Gym Wear
+          </button>
+        </div>
+
+        <div class="hero-pillars">
+          <div class="hero-pillar">
+            <span class="pillar-num">01</span>
+            <span>Trendy Styles</span>
+          </div>
+          <div class="hero-pillar">
+            <span class="pillar-num">02</span>
+            <span>Premium Quality</span>
+          </div>
+          <div class="hero-pillar">
+            <span class="pillar-num">03</span>
+            <span>Fast Delivery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Marquee / Quick Strip -->
+    <div class="category-strip" aria-label="Featured departments">
+      <div class="container strip-inner">
+        <span>Men’s Fashion</span>
+        <span class="strip-dot" aria-hidden="true">•</span>
+        <span>Watches</span>
+        <span class="strip-dot" aria-hidden="true">•</span>
+        <span>Sunglasses</span>
+        <span class="strip-dot" aria-hidden="true">•</span>
+        <span>Gym Wear</span>
+        <span class="strip-dot" aria-hidden="true">•</span>
+        <span>Accessories</span>
+      </div>
+    </div>
+
+    <!-- Categories Showcase -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">Shop by Category</p>
+            <h2 class="section-title">Five Essentials. One Standard.</h2>
+          </div>
+          <a href="#shop" class="link-arrow">
+            <span>Browse Full Catalog</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="categories-grid reveal" id="categoriesGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section class="section section-alt" id="shop">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">Curated Drops</p>
+            <h2 class="section-title">Trending Essentials</h2>
+          </div>
+          <p class="section-desc">
+            Elevated daily wear, statement timepieces, UV400 shades, and gym-ready silhouettes.
+          </p>
+        </div>
+
+        <div class="shop-toolbar reveal">
+          <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter products by category">
+            <!-- Populated by app.js -->
+          </div>
+
+          <div class="sort-control">
+            <label for="sortSelect" class="sr-only">Sort products</label>
+            <span class="results-count" id="resultsCount">10 items</span>
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="newest">Newest Arrivals</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title">No matching items found.</p>
+          <p class="empty-copy">Try another keyword or clear your active filter to browse everything.</p>
+          <button type="button" class="btn btn-dark" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Split Spotlight -->
+    <section class="spotlight" id="spotlight">
+      <div class="spotlight-grid">
+        <div class="spotlight-media">
+          <img
+            src="assets/editorial-split.jpg"
+            alt="Athlete training in dark gym studio representing Yash Fashion and Fitness"
+            loading="lazy"
+          />
+        </div>
+        <div class="spotlight-body">
+          <div class="spotlight-inner reveal">
+            <p class="section-kicker is-gold">Fashion × Fitness</p>
+            <h2 class="spotlight-title">From Morning Reps to Late-Night Plans.</h2>
+            <p class="spotlight-copy">
+              Every Yash Fashion piece is chosen to transition effortlessly — breathable
+              compression gear for the floor, tailored shirts and crisp accessories for
+              everywhere else. Built to look sharp, feel comfortable, and last.
+            </p>
+            <div class="spotlight-stats">
+              <div>
+                <strong>24–48h</strong>
+                <span>Islandwide Dispatch</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>Quality Checked</span>
+              </div>
+              <div>
+                <strong>7 Days</strong>
+                <span>Easy Size Exchange</span>
+              </div>
+            </div>
+            <div class="spotlight-actions">
+              <button type="button" class="btn btn-primary" data-jump-category="watches">
+                Shop Timepieces
+              </button>
+              <button type="button" class="btn btn-outline-light" data-jump-category="accessories">
+                Shop Accessories
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Yash Fashion -->
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <p class="section-kicker">The Yash Standard</p>
+          <h2 class="section-title">Why Shop With Us</h2>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.6 5.6L21 8.4l-4.5 4.3 1.1 6.3L12 16l-5.6 3 1.1-6.3L3 8.4l6.4-.8L12 2Z" />
+              </svg>
+            </div>
+            <h3>Trendy Styles</h3>
+            <p>Sharp, modern drops updated weekly so your wardrobe and gym rotation always stay ahead.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 4v5c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V7l8-4Z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Premium Quality</h3>
+            <p>Hand-picked fabrics, polarized UV400 lenses, and solid stainless hardware checked before dispatch.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
+                <circle cx="7.5" cy="17.5" r="1.8" />
+                <circle cx="17.5" cy="17.5" r="1.8" />
+              </svg>
+            </div>
+            <h3>Fast Delivery</h3>
+            <p>Express doorstep shipping with Cash on Delivery support and instant WhatsApp order updates.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12a8 8 0 0 1 13.7-5.6L20 9" />
+                <path d="M20 4v5h-5" />
+                <path d="M20 12a8 8 0 0 1-13.7 5.6L4 15" />
+                <path d="M4 20v-5h5" />
+              </svg>
+            </div>
+            <h3>Hassle-Free Exchanges</h3>
+            <p>Wrong fit? Swap your size smoothly within 7 days of delivery with our dedicated support team.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">Verified Shoppers</p>
+            <h2 class="section-title">What Our Customers Say</h2>
+          </div>
+          <div class="rating-summary">
+            <span class="stars" aria-label="4.9 out of 5 stars">★★★★★</span>
+            <span><strong>4.9 / 5</strong> from 1,200+ orders</span>
+          </div>
+        </div>
+
+        <div class="reviews-grid reveal">
+          <article class="review-card">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <p class="review-quote">
+              “Ordered the Obsidian Chrono Watch and a compression tee. Packaging felt genuinely
+              luxury and it arrived in Colombo the very next day.”
+            </p>
+            <div class="review-author">
+              <strong>Kavinda Perera</strong>
+              <span>Colombo • Verified Buyer</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <p class="review-quote">
+              “The sand linen shirt fits cleanly right out of the bag and the polarized wayfarers
+              block glare brilliantly on drives. Definitely my go-to store now.”
+            </p>
+            <div class="review-author">
+              <strong>Dinusha Jayasinghe</strong>
+              <span>Kandy • Verified Buyer</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <p class="review-quote">
+              “Fast delivery, zero hassle Cash on Delivery, and the heather pullover hoodie holds its
+              shape even after multiple washes. Top quality for the price.”
+            </p>
+            <div class="review-author">
+              <strong>Shehan Fernando</strong>
+              <span>Galle • Verified Buyer</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="section newsletter-section">
+      <div class="container">
+        <div class="newsletter-card reveal">
+          <div>
+            <p class="section-kicker is-gold">VIP Access</p>
+            <h2 class="newsletter-title">Get 10% Off Your First Drop</h2>
+            <p class="newsletter-copy">
+              Join the Yash Fashion list for early access to new watches, limited gym wear, and member-only offers.
+            </p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="newsletterEmail"
+              placeholder="Enter your email address"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Claim Code</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand-logo is-light">
+            <span class="brand-mark" aria-hidden="true">YF</span>
+            <span class="brand-wordmark">YASH <span>FASHION</span></span>
+          </a>
+          <p class="footer-tagline">
+            Your online shopping destination for fashion &amp; fitness essentials.
+            Men’s Fashion • Watches • Sunglasses • Gym Wear • Accessories.
+          </p>
+          <div class="social-row">
+            <a href="#contact" aria-label="Instagram" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="#contact" aria-label="Facebook" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H15V3Z" />
+              </svg>
+            </a>
+            <a href="#contact" aria-label="WhatsApp" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.5-4.7A8.5 8.5 0 1 1 20.5 11.7Z" />
+                <path d="M9.4 9.2c.2-.4.6-.4 1-.4h.5c.2 0 .4.2.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c.6 1 1.4 1.8 2.4 2.4l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.2.1.4.3.4.5v.5c0 .4-.1.8-.5 1-1 .5-2.2.4-3.6-.3a10.4 10.4 0 0 1-4.1-4.1c-.7-1.4-.8-2.6-.3-3.6Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><button type="button" data-jump-category="mens-fashion">Men’s Fashion</button></li>
+            <li><button type="button" data-jump-category="watches">Watches</button></li>
+            <li><button type="button" data-jump-category="sunglasses">Sunglasses</button></li>
+            <li><button type="button" data-jump-category="gym-wear">Gym Wear</button></li>
+            <li><button type="button" data-jump-category="accessories">Accessories</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#why-us">Fast Delivery Info</a></li>
+            <li><a href="#why-us">7-Day Easy Exchanges</a></li>
+            <li><a href="#shop">Size &amp; Fit Guide</a></li>
+            <li><a href="#reviews">Customer Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="contact-list">
+            <li>Colombo, Sri Lanka</li>
+            <li><a href="mailto:hello@yashfashion.lk">hello@yashfashion.lk</a></li>
+            <li><a href="tel:+94770000000">+94 77 000 0000</a></li>
+            <li class="muted-note">Mon – Sun: 9:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Yash Fashion. All rights reserved.</p>
+        <div class="payment-pills" aria-label="Accepted payment methods">
+          <span>Cash on Delivery</span>
+          <span>Visa</span>
+          <span>Mastercard</span>
+          <span>WhatsApp Order</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3>Shopping Bag</h3>
+        <span class="drawer-sub" id="cartItemLabel">0 items</span>
+      </div>
+      <button type="button" class="icon-btn" id="cartCloseBtn" aria-label="Close shopping bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-progress" id="shippingProgress">
+      <p id="shippingText">Add items to unlock free express delivery</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingBar"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItems">
+      <!-- Populated by app.js -->
+    </div>
+
+    <div class="drawer-foot" id="cartFoot">
+      <form class="promo-row" id="promoForm">
+        <input type="text" id="promoInput" placeholder="Promo code (YASH10)" aria-label="Promo code" />
+        <button type="submit" class="btn btn-dark btn-sm">Apply</button>
+      </form>
+      <div class="promo-feedback" id="promoFeedback" hidden></div>
+
+      <div class="totals-list">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">LKR 0</strong>
+        </div>
+        <div class="total-row" id="discountRow" hidden>
+          <span>Discount (YASH10)</span>
+          <strong class="text-gold" id="cartDiscount">-LKR 0</strong>
+        </div>
+        <div class="total-row">
+          <span>Delivery</span>
+          <strong id="cartShipping">Calculated at checkout</strong>
+        </div>
+        <div class="total-row grand-total">
+          <span>Total</span>
+          <strong id="cartTotal">LKR 0</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="checkoutOpenBtn">
+        Proceed to Checkout
+      </button>
+      <button type="button" class="btn btn-whatsapp btn-block" id="whatsappCartBtn">
+        Order via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <div class="drawer-backdrop" id="wishlistBackdrop" hidden></div>
+  <aside class="drawer" id="wishlistDrawer" aria-label="Saved wishlist" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3>Saved Items</h3>
+        <span class="drawer-sub" id="wishlistItemLabel">0 saved</span>
+      </div>
+      <button type="button" class="icon-btn" id="wishlistCloseBtn" aria-label="Close wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlistItems">
+      <!-- Populated by app.js -->
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickViewModal" hidden role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-dialog quick-view-dialog">
+      <button type="button" class="icon-btn modal-close" id="qvCloseBtn" aria-label="Close quick view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <div class="qv-grid" id="qvContent">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-dialog checkout-dialog">
+      <div class="modal-head">
+        <div>
+          <p class="section-kicker is-gold">Yash Fashion Express</p>
+          <h3 id="checkoutTitle">Complete Your Order</h3>
+        </div>
+        <button type="button" class="icon-btn" id="checkoutCloseBtn" aria-label="Close checkout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="custName">Full Name</label>
+            <input type="text" id="custName" placeholder="e.g., Kavinda Perera" required />
+          </div>
+          <div class="field">
+            <label for="custPhone">Phone / WhatsApp</label>
+            <input type="tel" id="custPhone" placeholder="e.g., 077 123 4567" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="custAddress">Delivery Address</label>
+          <input type="text" id="custAddress" placeholder="House No, Street, Area" required />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="custCity">City</label>
+            <input type="text" id="custCity" placeholder="Colombo" required />
+          </div>
+          <div class="field">
+            <label for="paymentMethod">Payment Method</label>
+            <select id="paymentMethod">
+              <option value="cod">Cash on Delivery</option>
+              <option value="card">Card / Online Transfer (Demo)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkout-summary" id="checkoutSummary">
+          <!-- Populated by app.js -->
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+        <p class="checkout-note">Demo storefront: orders are simulated locally without real payment charges.</p>
+      </form>
+
+      <div class="order-success" id="orderSuccess" hidden>
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+        </div>
+        <h4>Order Confirmed!</h4>
+        <p id="orderSuccessMsg">Thank you for shopping with Yash Fashion.</p>
+        <p class="order-ref" id="orderRef"></p>
+        <button type="button" class="btn btn-dark" id="orderDoneBtn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
